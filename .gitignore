@@ -1,0 +1,30 @@
+# Secrets & Environment Variables (NEVER commit API keys!)
+.env
+.env.*
+
+# Dependencies & Build/Cache Artifacts
+node_modules/
+.vercel/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.log
+npm-debug.log*
+*.tmp
+*.tmp_dl
+
+# Internal Design, Reference Mockups, Agent Prompts & Scratch Notes
+agents/
+design/
+DESIGN.md
+github.md
+netlify.toml
+data/films.csv
+
+# OS & Editor Clutter
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.vscode/
+.idea/

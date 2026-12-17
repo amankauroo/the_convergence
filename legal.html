@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#051c17">
+<meta name="description" content="Privacy Policy (Mauritius Data Protection Act 2017 &amp; Google Gemini API disclosure), Terms of Use, Unofficial Fan Disclaimer, and Copyright / DMCA Takedown Policy for The Convergence.">
+<link rel="icon" type="image/svg+xml" href="./assets/convergence-logo.svg">
+<title>Privacy Policy, Terms &amp; IP Notice — The Convergence</title>
+<style>
+@font-face{font-family:Rajdhani;font-weight:500;src:url(./assets/fonts/rajdhani-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rajdhani;font-weight:600;src:url(./assets/fonts/rajdhani-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rajdhani;font-weight:700;src:url(./assets/fonts/rajdhani-700.woff2) format("woff2");font-display:swap}
+:root{
+  --bg:#041713;--bg2:#0c352c;--panel:rgb(8 36 30/.88);--card:rgb(12 49 40/.72);
+  --line:#1f6853;--line2:#339d7d;--text:#ecfff7;--muted:#a4d8c4;
+  --gold:#f0c25b;--cyan:#7effc5;--lime:#b8ff6e;
+  --hd:Rajdhani,"Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100dvh;
+  background:
+    radial-gradient(circle at 20% 0%,rgb(126 255 197/.12),transparent 45%),
+    radial-gradient(circle at 82% 10%,rgb(240 194 91/.11),transparent 40%),
+    linear-gradient(180deg,var(--bg2) 0%,var(--bg) 55%);
+  color:var(--text);
+  font:1rem/1.62 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+a{color:var(--cyan);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+header{
+  position:sticky;top:0;z-index:10;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem;
+  padding:.8rem clamp(1rem,3vw,2.2rem);
+  background:rgb(5 25 21/.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgb(240 194 91/.45);
+}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:inherit}
+.brand img{width:2.55rem;height:2.55rem;flex:none;object-fit:contain}
+.brand-txt{font:700 clamp(1.02rem,2vw,1.38rem)/1.1 var(--hd);letter-spacing:.16em;text-transform:uppercase}
+.brand-txt small{display:block;margin-top:.12rem;font-size:.72rem;letter-spacing:.2em;color:var(--gold)}
+.nav-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.back-link{
+  display:inline-flex;align-items:center;gap:.45rem;min-height:2.45rem;
+  padding:0 .95rem;border:1px solid var(--line2);border-radius:8px;
+  background:rgb(10 44 37/.82);color:var(--text);text-decoration:none;
+  font:700 .86rem var(--hd);letter-spacing:.09em;text-transform:uppercase;
+}
+.back-link.gold{border-color:var(--gold);background:rgb(240 194 91/.12);color:var(--gold)}
+.back-link:hover{border-color:var(--cyan);color:#fff}
+.wrap{max-width:66rem;margin:0 auto;padding:clamp(1rem,3vw,2.2rem)}
+.hero{
+  padding:clamp(1.1rem,2.5vw,1.75rem);border:1px solid var(--line2);border-radius:14px;
+  background:linear-gradient(135deg,rgb(14 57 47/.88),rgb(6 27 22/.94));
+  box-shadow:0 16px 40px rgb(0 0 0/.35);
+}
+.eyebrow{font:700 .78rem var(--hd);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.hero h1{margin:.25rem 0 .45rem;font:700 clamp(1.5rem,3.2vw,2.2rem)/1.12 var(--hd);color:var(--text)}
+.hero p{margin:0;color:var(--muted)}
+.jump-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.15rem}
+.jump-tabs a{
+  padding:.38rem .85rem;border:1px solid var(--line2);border-radius:99px;
+  background:rgb(10 43 36/.8);color:var(--text);text-decoration:none;
+  font:700 .8rem var(--hd);letter-spacing:.08em;text-transform:uppercase;
+}
+.jump-tabs a:hover{border-color:var(--gold);color:var(--gold)}
+section.card{
+  margin-top:1.5rem;padding:clamp(1.05rem,2.4vw,1.6rem);scroll-margin-top:5.5rem;
+  border:1px solid var(--line);border-radius:13px;background:var(--panel);
+}
+section.card h2{
+  margin:0 0 .65rem;padding-bottom:.45rem;border-bottom:1px solid rgb(255 255 255/.08);
+  font:700 1.35rem/1.15 var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);
+}
+section.card h3{
+  margin:1.1rem 0 .35rem;font:700 1rem/1.2 var(--hd);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--gold);
+}
+section.card p{margin:.35rem 0 .6rem;color:var(--muted)}
+section.card ul{margin:.3rem 0 .7rem;padding-left:1.25rem;color:var(--muted)}
+section.card li{margin-bottom:.32rem}
+section.card strong{color:var(--text)}
+.warn-box{
+  margin:.75rem 0;padding:.85rem 1rem;border-radius:10px;
+  border:1px solid rgb(240 194 91/.55);background:rgb(240 194 91/.09);
+  color:#ffe9b5;font-size:.92rem;
+}
+.warn-box strong{color:#fff}
+footer{margin-top:2.2rem;padding:1.25rem;border-top:1px solid rgb(240 194 91/.35);text-align:center;color:var(--muted);font-size:.84rem}
+@media (max-width:640px){
+  header{padding:.65rem .85rem}
+  .nav-links{width:100%}
+  .back-link{flex:1;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./index.html" aria-label="Return to The Convergence">
+    <img src="./assets/convergence-logo.svg" alt="">
+    <span class="brand-txt">The Convergence <small>// Privacy, Terms &amp; Legal Notice</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Page navigation">
+    <a class="back-link" href="./sources.html">Sources &amp; Credits</a>
+    <a class="back-link gold" href="./index.html">&larr; Back to 3D Tree</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Legal Compliance &middot; Last Updated December 17, 2026</span>
+    <h1>Privacy Policy, Terms of Use &amp; Intellectual Property Notice</h1>
+    <p><strong>The Convergence</strong> is an independent, non-commercial fan research guide created by <strong>Aman Kauroo</strong> (operating from the Republic of Mauritius). This page explains how data is handled under the <strong>Mauritius Data Protection Act 2017</strong>, discloses third-party AI processing under <strong>Google Gemini API</strong> terms, and sets out our copyright, trademark, and takedown policy.</p>
+    <nav class="jump-tabs" aria-label="Legal sections">
+      <a href="#privacy">1. Privacy Policy</a>
+      <a href="#ai-disclosure">2. Google Gemini AI Disclosure</a>
+      <a href="#terms">3. Terms of Use</a>
+      <a href="#ip-dmca">4. Copyright, Trademarks &amp; DMCA</a>
+    </nav>
+  </div>
+
+  <section class="card" id="privacy" aria-labelledby="h-privacy">
+    <h2 id="h-privacy">1. Privacy Policy (Mauritius Data Protection Act 2017)</h2>
+    <p><strong>Data Controller:</strong> Aman Kauroo (Republic of Mauritius) &middot; Website &amp; Contact: <a href="https://amankauroo.com" target="_blank" rel="noopener noreferrer">amankauroo.com &#8599;</a> &middot; LinkedIn: <a href="https://linkedin.com/in/amankauroo" target="_blank" rel="noopener noreferrer">@amankauroo &#8599;</a>.</p>
+
+    <h3>What Information Is Collected &amp; Stored</h3>
+    <ul>
+      <li><strong>No Accounts, No Ads, No Tracking Cookies:</strong> This site does not require registration, does not run advertising networks, and does not set third-party tracking or analytics cookies. Fonts and static media are self-hosted.</li>
+      <li><strong>Local Browser Storage (<code>localStorage</code>):</strong> To improve your experience, the site stores your watched-movie checklist (<code>convergence_watched_v1</code>), selected AI persona theme (<code>convergence_ai_persona_v2</code>), and recent AI chat history (<code>convergence_ai_chat_v1</code>) strictly on your own device. You can erase this at any time using the chat Clear button or your browser's Clear Site Data setting.</li>
+      <li><strong>Transient IP Address for Rate Limiting:</strong> When you send a message to the live AI endpoint (<code>/api/chat</code>), our server transiently inspects your IP address in volatile memory solely to prevent spam and enforce free-tier usage limits (rolling 1-minute and 24-hour windows). IP addresses are not written to any permanent database and clear automatically when serverless instances recycle or after 24 hours.</li>
+      <li><strong>AI Chat Prompts:</strong> Messages you voluntarily type into the AI assistant (plus up to 10 recent turns of that chat session and your anonymous watched-count summary) are sent to our serverless proxy (<code>/api/chat</code>) and forwarded to Google LLC's Gemini API to generate responses.</li>
+    </ul>
+
+    <h3>Legal Basis &amp; Cross-Border Data Transfers</h3>
+    <ul>
+      <li><strong>Legal Basis (Mauritius DPA 2017):</strong> Processing of your AI chat prompts is based on your voluntary <strong>consent</strong> when you choose to use the AI assistant; transient IP rate-limiting is based on our <strong>legitimate interest</strong> in protecting the service from abuse and denial-of-service.</li>
+      <li><strong>International Transfers:</strong> This website is hosted on <strong>Vercel Inc.</strong> (United States / global edge network) and AI chat requests are processed by <strong>Google LLC</strong> (United States). By using the optional AI chat feature, you acknowledge that your chat messages are transferred outside Mauritius to the United States. You can browse the entire 3D tree, timeline, and knowledge base without ever using the live AI chat.</li>
+    </ul>
+
+    <h3>Your Data Protection Rights (Mauritius DPA 2017 &amp; GDPR-Equivalent)</h3>
+    <p>Subject to applicable law, you have the right to request access to, correction of, restriction of, or erasure of any personal data held about you, to withdraw consent at any time, and to lodge a complaint with the supervisory authority — the <strong>Data Protection Office of Mauritius</strong> (<a href="https://dataprotection.govmu.org" target="_blank" rel="noopener noreferrer">dataprotection.govmu.org &#8599;</a>). Because this site stores chat history locally in your own browser and keeps no user accounts or persistent server logs, you can delete your local data immediately via the Clear Chat button or your browser settings, or contact Aman Kauroo via <a href="https://amankauroo.com" target="_blank" rel="noopener noreferrer">amankauroo.com</a>.</p>
+  </section>
+
+  <section class="card" id="ai-disclosure" aria-labelledby="h-ai">
+    <h2 id="h-ai">2. Google Gemini API (Free Tier) &amp; Age 18+ Disclosure</h2>
+    <div class="warn-box">
+      <strong>Important Notice Before Using the AI Assistant:</strong> Live AI responses are powered by the <strong>Google Gemini API (Free Tier)</strong>. Under Google's Free Tier API terms, prompts and generated responses sent to Google may be <strong>logged, read by human reviewers, and used by Google to improve and train its AI products</strong>. <strong>Do not enter any personal, confidential, financial, medical, or sensitive information</strong> into the chat.
+    </div>
+    <ul>
+      <li><strong>Age Requirement (18+):</strong> Per Google's Gemini API Additional Terms, the live AI chat feature is intended solely for users aged <strong>18 and older</strong>. If you are under 18, please do not use the live AI chat feature.</li>
+      <li><strong>AI Fictional Personas &amp; Accuracy:</strong> The AI personas (J.A.R.V.I.S., F.R.I.D.A.Y., E.D.I.T.H., Ultron, Jocasta, Vision) are unofficial, fictional fan-style roleplay personalities inspired by cinema and comics, not affiliated with Marvel Studios. AI responses can occasionally contain inaccuracies; verify important facts in the <a href="./sources.html">Sources &amp; Verification Ledger</a>.</li>
+      <li><strong>Usage Limits:</strong> To protect free-tier capacity, live AI access is capped per visitor and globally per day; when limits are reached, the chat switches seamlessly to an offline local search engine running strictly inside your browser.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="terms" aria-labelledby="h-terms">
+    <h2 id="h-terms">3. Terms of Use</h2>
+    <ul>
+      <li><strong>Non-Commercial Fan Guide:</strong> The Convergence is provided strictly free of charge for non-commercial fan commentary, research, and viewing preparation. No goods, tickets, subscriptions, or merchandise are sold here.</li>
+      <li><strong>Acceptable Use:</strong> You agree not to scrape, automate, flood, reverse-engineer, or attempt to bypass rate limits on <code>/api/chat</code>, and not to submit unlawful, abusive, or harmful prompts.</li>
+      <li><strong>As-Is Provision &amp; External Links:</strong> This site and its archive are provided "as is" without warranties of completeness or uninterrupted availability. Links to external sites (Wikipedia, Wikimedia Commons, trade press, social profiles) are governed by those third-party sites' own terms and privacy policies.</li>
+      <li><strong>Governing Law:</strong> These Terms are governed by the laws of the Republic of Mauritius, without prejudice to mandatory consumer, privacy, or intellectual property protections applicable in your jurisdiction or hosting jurisdiction.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="ip-dmca" aria-labelledby="h-ip">
+    <h2 id="h-ip">4. Unofficial Disclaimer, Copyright, Trademarks &amp; DMCA Takedown Policy</h2>
+    <h3>Unofficial Fan Project &amp; Trademarks</h3>
+    <p><strong>The Convergence is an unofficial, non-commercial fan project and is NOT affiliated with, endorsed by, sponsored by, or approved by Marvel Studios, Marvel Entertainment, The Walt Disney Company, Sony Pictures Entertainment, 20th Century Studios, Universal Pictures, New Line Cinema, or Lionsgate.</strong></p>
+    <p>All character names, film and television titles, continuity designations, and related marks (including <em>Marvel</em>, <em>Avengers: Doomsday</em>, <em>X-Men</em>, <em>Spider-Man</em>, <em>Fantastic Four</em>, and <em>VisionQuest</em>) are the registered trademarks and/or copyrights of their respective owners and are referenced strictly for nominative identification, commentary, and editorial analysis.</p>
+
+    <h3>Editorial Text, Open Media &amp; Fair-Use / Fair-Dealing Notice</h3>
+    <ul>
+      <li><strong>Original Writing &amp; Wikipedia Citations:</strong> Plot recaps, continuity analysis, and watch guides are written editorially for non-commercial review and research. Factual filmographies and dates cross-referenced against <a href="https://en.wikipedia.org" target="_blank" rel="noopener noreferrer">English Wikipedia</a> are attributed per <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 &#8599;</a> with direct article links in <a href="./sources.html">sources.html</a>.</li>
+      <li><strong>Wikimedia Commons Actor Portraits:</strong> All 339 actor photographs are sourced from Wikimedia Commons under Creative Commons (CC BY / CC BY-SA / CC0) or Public Domain terms. Portraits are cropped and resized for circular avatar display; full author credits, source file pages, and clickable license deeds are indexed in <a href="./sources.html#actors-heading">Section 3 of sources.html</a>.</li>
+      <li><strong>Theatrical Key Art &amp; In-Character Reference Thumbnails:</strong> Low-resolution film/series key art posters and in-character costume thumbnails (indexed in <a href="./sources.html#chars-heading">Section 4 of sources.html</a>) are displayed strictly for non-commercial identification, commentary, and review alongside editorial dossiers (invoking U.S. Fair Use, 17 U.S.C. &sect; 107, and Mauritius Copyright Act 2014 Fair Dealing for criticism, review, and research, with source acknowledgment). All copyrights in official studio key art and stills remain solely with the respective studios.</li>
+    </ul>
+
+    <h3>Prompt Copyright / Trademark / DMCA Takedown Contact</h3>
+    <p>We respect the intellectual property rights of studios, photographers, and creators. If you are a copyright or trademark owner (or authorized agent) and believe any image, logo, or text on this website infringes your rights or lacks proper attribution, please contact <strong>Aman Kauroo</strong> directly via <a href="https://amankauroo.com" target="_blank" rel="noopener noreferrer">amankauroo.com &#8599;</a> (or LinkedIn <a href="https://linkedin.com/in/amankauroo" target="_blank" rel="noopener noreferrer">@amankauroo &#8599;</a>) identifying the specific URL/asset. Valid requests will be honored promptly by removing or replacing the material.</p>
+  </section>
+
+  <footer>
+    <p><strong>The Convergence</strong> &middot; Built by <strong style="color:var(--gold)">Aman Kauroo</strong> (<a href="https://amankauroo.com" target="_blank" rel="noopener noreferrer">amankauroo.com</a> &middot; <a href="https://instagram.com/amankauroo" target="_blank" rel="noopener noreferrer">Instagram @amankauroo</a> &middot; <a href="https://linkedin.com/in/amankauroo" target="_blank" rel="noopener noreferrer">LinkedIn @amankauroo</a>)</p>
+    <p style="margin-top:.4rem"><a href="./index.html">&larr; Back to 3D Tree</a> &middot; <a href="./sources.html">All Sources, Key Art &amp; Actor Credits</a></p>
+  </footer>
+</main>
+</body>
+</html>

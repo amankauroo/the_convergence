@@ -1,0 +1,21 @@
+{
+  "name": "The Convergence — Road to Avengers: Doomsday",
+  "short_name": "The Convergence",
+  "description": "Interactive 3D multiverse tree preparing viewers for Avengers: Doomsday across 97 Marvel films & series, 185 characters, and 20 timelines.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#041512",
+  "theme_color": "#051c17",
+  "icons": [
+    {
+      "src": "./assets/convergence-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "./assets/earth-blue-marble.jpg",
+      "sizes": "320x320",
+      "type": "image/jpeg"
+    }
+  ]
+}

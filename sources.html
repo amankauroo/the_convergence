@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#051c17">
+<meta name="description" content="Master bibliography, official key art sources, Wikimedia Commons actor portrait credits, and 97-title verification ledger for The Convergence: Road to Avengers: Doomsday.">
+<link rel="icon" type="image/svg+xml" href="./assets/convergence-logo.svg">
+<title>Sources, Key Art &amp; Actor Credits — The Convergence Archive</title>
+<style>
+@font-face{font-family:Rajdhani;font-weight:500;src:url(./assets/fonts/rajdhani-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rajdhani;font-weight:600;src:url(./assets/fonts/rajdhani-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rajdhani;font-weight:700;src:url(./assets/fonts/rajdhani-700.woff2) format("woff2");font-display:swap}
+:root{
+  --bg:#041713;--bg2:#0c352c;--panel:rgb(8 36 30/.88);--card:rgb(12 49 40/.72);
+  --line:#1f6853;--line2:#339d7d;--text:#ecfff7;--muted:#9fd3bf;
+  --gold:#f0c25b;--cyan:#7effc5;--lime:#b8ff6e;
+  --hd:Rajdhani,"Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100dvh;
+  background:
+    radial-gradient(circle at 20% 0%,rgb(126 255 197/.12),transparent 45%),
+    radial-gradient(circle at 82% 10%,rgb(240 194 91/.11),transparent 40%),
+    linear-gradient(180deg,var(--bg2) 0%,var(--bg) 55%);
+  color:var(--text);
+  font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+a{color:var(--cyan);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+header{
+  position:sticky;top:0;z-index:10;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem;
+  padding:.8rem clamp(1rem,3vw,2.2rem);
+  background:rgb(5 25 21/.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgb(240 194 91/.45);
+}
+.brand{display:flex;align-items:center;gap:.85rem;text-decoration:none;color:inherit}
+.brand img{width:2.55rem;height:2.55rem;object-fit:contain;flex:none}
+.brand-txt{font:700 clamp(1.02rem,2vw,1.42rem)/1.1 var(--hd);letter-spacing:.16em;text-transform:uppercase}
+.brand-txt small{display:block;margin-top:.12rem;font-size:.72rem;letter-spacing:.22em;color:var(--gold)}
+.back-link{
+  display:inline-flex;align-items:center;gap:.5rem;min-height:2.55rem;
+  padding:0 1rem;border:1px solid var(--gold);border-radius:8px;
+  background:rgb(240 194 91/.12);color:var(--gold);text-decoration:none;
+  font:700 .9rem var(--hd);letter-spacing:.1em;text-transform:uppercase;
+}
+.back-link:hover{background:rgb(240 194 91/.24);color:#fff}
+.wrap{max-width:78rem;margin:0 auto;padding:clamp(1rem,3vw,2.2rem)}
+.hero{
+  padding:clamp(1.1rem,2.5vw,1.75rem);border:1px solid var(--line2);border-radius:14px;
+  background:linear-gradient(135deg,rgb(14 57 47/.88),rgb(6 27 22/.94));
+  box-shadow:0 16px 40px rgb(0 0 0/.35);
+}
+.eyebrow{font:700 .78rem var(--hd);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.hero h1{margin:.25rem 0 .5rem;font:700 clamp(1.55rem,3.4vw,2.3rem)/1.1 var(--hd);color:var(--text)}
+.hero p{margin:0;max-width:60rem;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.8rem,1fr));gap:.7rem;margin-top:1.1rem}
+.metric{padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;background:rgb(255 255 255/.03)}
+.metric b{display:block;font:700 1.48rem/1.05 var(--hd);color:var(--lime)}
+.metric span{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.jump-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.25rem}
+.jump-tabs a{
+  padding:.4rem .85rem;border:1px solid var(--line2);border-radius:99px;
+  background:rgb(10 43 36/.8);color:var(--text);text-decoration:none;
+  font:700 .82rem var(--hd);letter-spacing:.08em;text-transform:uppercase;
+}
+.jump-tabs a:hover{border-color:var(--gold);color:var(--gold)}
+section{margin-top:2.2rem}
+h2[id]{scroll-margin-top:5.5rem}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin-bottom:.85rem}
+h2{margin:0;font:700 1.4rem/1.15 var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.controls{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem}
+input[type=search],select{
+  min-height:2.6rem;padding:0 .85rem;border:1px solid var(--line2);border-radius:8px;
+  background:#092a23;color:var(--text);font:inherit;
+}
+input[type=search]{flex:1 1 15rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.chip{
+  min-height:2.2rem;padding:0 .78rem;border:1px solid var(--line);border-radius:99px;
+  background:rgb(9 42 35/.85);color:var(--muted);cursor:pointer;
+  font:600 .82rem var(--hd);letter-spacing:.06em;
+}
+.chip[aria-pressed=true],.chip:hover{border-color:var(--cyan);background:rgb(126 255 197/.15);color:var(--cyan)}
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:.85rem;align-items:start}
+.src-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:.6rem;
+  padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--card);
+}
+.cat-tag{
+  display:inline-block;align-self:flex-start;padding:.12rem .55rem;border:1px solid rgb(240 194 91/.45);
+  border-radius:99px;color:var(--gold);font:600 .7rem var(--hd);letter-spacing:.1em;text-transform:uppercase;
+}
+.src-card h3{margin:.25rem 0 .2rem;font:700 1.06rem/1.2 var(--hd);color:var(--text)}
+.src-card p{margin:0;font-size:.87rem;color:var(--muted)}
+.src-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding-top:.55rem;border-top:1px solid rgb(255 255 255/.07);font-size:.77rem;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:.65rem .75rem;text-align:left;border-bottom:1px solid rgb(255 255 255/.06);vertical-align:middle}
+th{background:rgb(12 52 43/.95);font:700 .78rem var(--hd);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgb(126 255 197/.04)}
+.poster-mini{width:38px;height:56px;object-fit:cover;border-radius:5px;border:1px solid var(--line2);display:block;background:#07221c}
+.u-pill{display:inline-block;padding:.08rem .5rem;border:1px solid var(--line2);border-radius:99px;font:600 .74rem var(--hd);color:var(--cyan);white-space:nowrap}
+.t-pill{display:inline-block;padding:.06rem .44rem;border:1px solid var(--gold);border-radius:99px;font:600 .68rem var(--hd);color:var(--gold);text-transform:uppercase}
+
+.actor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr));gap:.7rem}
+.actor-card{
+  display:flex;align-items:center;gap:.75rem;padding:.65rem;min-width:0;
+  border:1px solid var(--line);border-radius:10px;background:var(--card);
+}
+.actor-card img{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.5px solid var(--line2);flex:none;background:#07241e}
+.actor-card.is-char img{object-position:50% 10%}
+.actor-info{min-width:0;font-size:.8rem}
+.actor-info b{display:block;font:700 .95rem/1.15 var(--hd);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actor-info small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.85rem;align-items:start}
+.rule-box{padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rule-box h3{margin:0 0 .4rem;font:700 1.02rem var(--hd);color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.rule-box p{margin:0;font-size:.86rem;color:var(--muted)}
+footer{margin-top:2.5rem;padding:1.25rem;border-top:1px solid rgb(240 194 91/.35);text-align:center;color:var(--muted);font-size:.84rem}
+@media (max-width:640px){
+  header{padding:.65rem .85rem}
+  .back-link{width:100%;justify-content:center}
+  th:nth-child(4),td:nth-child(4){display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./index.html" aria-label="Return to The Convergence Multiverse Archive">
+    <img src="./assets/convergence-logo.svg" alt="">
+    <span class="brand-txt">The Convergence <small>// Sources, Key Art &amp; Actor Credits</small></span>
+  </a>
+  <a class="back-link" href="./index.html">&larr; Back to Multiverse Tree</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Continuity Archive &middot; Verification &amp; Attribution Ledger &middot; v1.0</span>
+    <h1>Master Bibliography, Film Key Art &amp; Actor Portrait Sources</h1>
+    <p>Every factual credit, plot recap, official theatrical/series key art poster, NASA Earth globe photograph, and Wikimedia Commons actor portrait displayed inside <strong>The Convergence</strong> is indexed and attributed below.</p>
+    <div class="metrics" id="metrics"></div>
+    <nav class="jump-tabs" aria-label="Page sections">
+      <a href="#bib-heading">1. Editorial Sources (42)</a>
+      <a href="#matrix-heading">2. Film Key Art &amp; Citations (98)</a>
+      <a href="#actors-heading">3. Actor Portraits (339)</a>
+      <a href="#chars-heading">4. In-Character Stills (174)</a>
+      <a href="#rules-heading">5. Licensing &amp; NASA Earth Credit</a>
+    </nav>
+  </div>
+
+  <section aria-labelledby="bib-heading">
+    <div class="sec-head">
+      <h2 id="bib-heading">1. Editorial, Studio &amp; Trade References</h2>
+      <small id="src-count" style="color:var(--muted)"></small>
+    </div>
+    <div class="controls">
+      <input type="search" id="src-q" placeholder="Filter references by outlet, franchise, or topic (e.g. Variety, Loki, Doomsday, Box Office)..." aria-label="Search bibliography">
+    </div>
+    <div class="chips" id="cat-chips" role="group" aria-label="Source categories"></div>
+    <div class="src-grid" id="src-grid"></div>
+  </section>
+
+  <section aria-labelledby="matrix-heading">
+    <div class="sec-head">
+      <h2 id="matrix-heading">2. Official Film &amp; Series Key Art + Citation Matrix</h2>
+      <small id="film-count" style="color:var(--muted)"></small>
+    </div>
+    <div class="controls">
+      <input type="search" id="film-q" placeholder="Search 98 titles by name, year, director, or continuity..." aria-label="Search film citations">
+      <select id="film-uni" aria-label="Filter by universe"><option value="">All 20 Continuities</option></select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Key Art</th>
+            <th>Title &amp; Release</th>
+            <th>Continuity Branch</th>
+            <th>Director / Creator &amp; Reception</th>
+            <th>Editorial &amp; Poster Sources</th>
+          </tr>
+        </thead>
+        <tbody id="film-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="actors-heading">
+    <div class="sec-head">
+      <h2 id="actors-heading">3. Wikimedia Commons Actor Portrait Attributions</h2>
+      <small id="actor-count" style="color:var(--muted)"></small>
+    </div>
+    <div class="controls">
+      <input type="search" id="actor-q" placeholder="Search 339 actor portraits by actor name, photographer credit, or license..." aria-label="Search actor portrait sources">
+    </div>
+    <div class="actor-grid" id="actor-grid"></div>
+  </section>
+
+  <section aria-labelledby="chars-heading">
+    <div class="sec-head">
+      <h2 id="chars-heading">4. In-Character &amp; Costume Reference Stills</h2>
+      <small id="char-count" style="color:var(--muted)"></small>
+    </div>
+    <div class="controls">
+      <input type="search" id="char-q" placeholder="Search 174 in-character stills by character name, file name, or license..." aria-label="Search character still sources">
+    </div>
+    <div class="actor-grid" id="char-grid"></div>
+  </section>
+
+  <section aria-labelledby="rules-heading">
+    <div class="sec-head">
+      <h2 id="rules-heading">5. Licensing, Continuity Rules &amp; Unofficial Notice</h2>
+    </div>
+    <div class="rules">
+      <article class="rule-box">
+        <h3>Official Key Art Posters &amp; Character Stills</h3>
+        <p>All 98 film/series key art posters and 174 low-resolution in-character reference thumbnails (including Ultron's synthetic avatar <code>assets/ultron-robot.jpg</code> from <a href="https://en.wikipedia.org/wiki/File:Ultron_(MCU).png" target="_blank" rel="noopener noreferrer"><em>Avengers: Age of Ultron</em> &#8599;</a>) are sourced from English Wikipedia (copyright remains with Marvel Studios, Marvel Comics, 20th Century Fox, Sony Pictures, Universal, Lionsgate, New Line, and Disney) and are displayed at low resolution solely for non-commercial fan identification and research.</p>
+      </article>
+      <article class="rule-box">
+        <h3>Wikimedia Commons Actor Portraits (CC TASL)</h3>
+        <p>All 339 actor photographs are sourced from Wikimedia Commons under Creative Commons (CC BY / CC BY-SA / CC0) or public-domain terms, with each file's author credit, Wikimedia Commons file page, and clickable license deed listed above. Portraits are cropped and resized into circular thumbnails for UI display; original unmodified files are linked on Wikimedia Commons.</p>
+      </article>
+      <article class="rule-box">
+        <h3>Wikipedia Citations, NASA Earth &amp; Open-Source</h3>
+        <p>Factual filmographies verified via English Wikipedia are attributed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 &#8599;</a>. The Earth globe emblem (<code>assets/earth-blue-marble.jpg</code>) is NASA's public-domain Apollo 17 photo <a href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg" target="_blank" rel="noopener noreferrer"><em>The Earth seen from Apollo 17</em> &#8599;</a>. Built with <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">Three.js</a> (MIT License) and the <a href="https://fonts.google.com/specimen/Rajdhani" target="_blank" rel="noopener noreferrer">Rajdhani</a> typeface (SIL OFL 1.1).</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>The Convergence // Road to Avengers: Doomsday</strong> &middot; Unofficial, non-commercial fan research guide not affiliated with Marvel Studios or The Walt Disney Company. <a href="./index.html">Return to Interactive 3D Tree &rarr;</a> &middot; <a href="./legal.html">Privacy Policy, Terms &amp; IP / DMCA Notice</a></p>
+    <p style="margin-top:.5rem">Built by <strong style="color:var(--gold)">Aman Kauroo</strong> &middot; <a href="https://amankauroo.com" target="_blank" rel="noopener noreferrer">amankauroo.com &#8599;</a> &middot; <a href="https://instagram.com/amankauroo" target="_blank" rel="noopener noreferrer">Instagram @amankauroo &#8599;</a> &middot; <a href="https://linkedin.com/in/amankauroo" target="_blank" rel="noopener noreferrer">LinkedIn @amankauroo &#8599;</a></p>
+  </footer>
+</main>
+
+<script src="./data.js"></script>
+<script src="./recaps.js"></script>
+<script>
+(() => {
+  const D = window.MARVEL_DATA || { films: [], universes: [], connections: [] };
+  const R = window.RECAPS || {};
+  const KB = window.KNOWLEDGE_BASE || { sources: [], characters: [] };
+  const MS = window.MEDIA_SOURCES || { posters: {}, actors: {} };
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const byId = Object.fromEntries(D.universes.map(u => [u.id, u]));
+  const uname = u => (u?.name || '').replace(/\s*\(.*?\)/g, '');
+
+  const posterCount = Object.keys(MS.posters || {}).length;
+  const actorCount = Object.keys(MS.actors || {}).length;
+  const charCount = Object.keys(MS.characters || {}).length;
+  document.getElementById('metrics').innerHTML = [
+    [D.films.length, 'Verified Titles'],
+    [posterCount, 'Official Posters'],
+    [actorCount, 'Actor Portraits'],
+    [charCount, 'Character Stills'],
+    [D.universes.length, 'Timeline Branches'],
+    [KB.sources?.length || 0, 'Master Sources']
+  ].map(([n, l]) => `<div class="metric"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+
+  // 1. Editorial bibliography
+  const cats = ['All', ...new Set((KB.sources || []).map(s => s.category))];
+  let activeCat = 'All';
+  const chipsEl = document.getElementById('cat-chips');
+  const srcQ = document.getElementById('src-q');
+  function renderSources() {
+    const q = srcQ.value.trim().toLowerCase();
+    const list = (KB.sources || []).filter(s =>
+      (activeCat === 'All' || s.category === activeCat) &&
+      (!q || `${s.name} ${s.publisher} ${s.category} ${s.used_for}`.toLowerCase().includes(q))
+    );
+    document.getElementById('src-count').textContent = `Showing ${list.length} of ${(KB.sources || []).length} sources`;
+    document.getElementById('src-grid').innerHTML = list.map(s => `
+      <article class="src-card">
+        <div>
+          <span class="cat-tag">${esc(s.category)}</span>
+          <h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} &#8599;</a>` : esc(s.name)}</h3>
+          <p>${esc(s.used_for)}</p>
+        </div>
+        <div class="src-meta"><span>${esc(s.publisher)}</span><span>Checked ${esc(s.accessed || '2026-12-16')}</span></div>
+      </article>
+    `).join('') || '<p style="color:var(--muted)">No references match that filter.</p>';
+  }
+  function renderChips() {
+    chipsEl.innerHTML = cats.map(c => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${c === activeCat}">${esc(c)}</button>`).join('');
+  }
+  chipsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]'); if (!b) return;
+    activeCat = b.dataset.cat; renderChips(); renderSources();
+  });
+  srcQ.addEventListener('input', renderSources);
+
+  // 2. Film + Key Art citation matrix (97 archive entries + Avengers: Doomsday!)
+  const uniSel = document.getElementById('film-uni');
+  uniSel.innerHTML += D.universes.map(u => `<option value="${esc(u.id)}">${esc(uname(u))}</option>`).join('');
+  const filmQ = document.getElementById('film-q');
+  const allRows = [
+    ...D.films,
+    {
+      id: 'avengers-doomsday', title: 'Avengers: Doomsday', release_year: 2026,
+      production_or_distributing_studio: 'Marvel Studios', medium: 'live_action', universe_id: 'mcu-sacred'
+    }
+  ];
+  function renderMatrix() {
+    const q = filmQ.value.trim().toLowerCase(), uid = uniSel.value;
+    const rows = allRows.filter(f => {
+      if (uid && f.universe_id !== uid) return false;
+      if (!q) return true;
+      const r = R[f.id] || {};
+      return `${f.title} ${f.release_year} ${uname(byId[f.universe_id])} ${r.meta?.director || ''} ${f.production_or_distributing_studio}`.toLowerCase().includes(q);
+    });
+    document.getElementById('film-count').textContent = `Showing ${rows.length} of ${allRows.length} titles`;
+    document.getElementById('film-tbody').innerHTML = rows.map(f => {
+      const r = R[f.id] || {}, m = r.meta || {}, u = byId[f.universe_id], pm = MS.posters?.[f.id];
+      const box = typeof m.worldwide_box_office_usd === 'number' ? ` · $${Math.round(m.worldwide_box_office_usd / 1e6).toLocaleString('en-US')}M` : (m.episodes ? ` · ${m.episodes}` : '');
+      const rt = m.rotten_tomatoes_percent != null ? ` · ${m.rotten_tomatoes_percent}% RT` : '';
+      const dir = f.id === 'avengers-doomsday' ? 'Anthony & Joe Russo' : (m.director || '—');
+      return `<tr>
+        <td>${pm ? `<img class="poster-mini" src="./${esc(pm.path)}" alt="${esc(f.title)} poster" loading="lazy">` : '—'}</td>
+        <td><b>${esc(f.title)}</b> (${f.release_year})<br><small style="color:var(--muted)">${f.medium === 'series' ? 'Disney+ Series' : 'Theatrical'} · ${esc(f.production_or_distributing_studio)}</small>${r.dt ? ` <span class="t-pill">${esc(r.dt)}</span>` : ''}</td>
+        <td><span class="u-pill">${esc(uname(u))}</span></td>
+        <td>${esc(dir)}<br><small style="color:var(--muted)">${esc((rt + box).replace(/^ · /, ''))}</small></td>
+        <td>
+          ${pm ? `<a href="${esc(pm.file_page)}" target="_blank" rel="noopener noreferrer">Official Key Art File &#8599;</a> &middot; <a href="${esc(pm.wiki_page)}" target="_blank" rel="noopener noreferrer">Article &#8599;</a>` : ''}
+          ${r.source_url && (!pm || r.source_url !== pm.wiki_page) ? `<br><a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">Data Reference &#8599;</a>` : ''}
+        </td>
+      </tr>`;
+    }).join('');
+  }
+  filmQ.addEventListener('input', renderMatrix);
+  uniSel.addEventListener('change', renderMatrix);
+
+  // 3. Actor Portrait Attribution Directory (all Wikimedia Commons photos — full CC TASL with license deed URLs)
+  const LICENSE_URLS = {
+    'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
+    'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
+    'CC BY-SA 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/',
+    'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
+    'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
+    'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/',
+    'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+    'Public domain': 'https://creativecommons.org/publicdomain/mark/1.0/'
+  };
+  const actorEntries = Object.entries(MS.actors || {}).sort((a, b) => a[0].localeCompare(b[0]));
+  const actorQ = document.getElementById('actor-q');
+  function renderActors() {
+    const q = actorQ.value.trim().toLowerCase();
+    const list = actorEntries.filter(([name, info]) => !q || `${name} ${info.credit} ${info.license} ${info.file_name}`.toLowerCase().includes(q));
+    document.getElementById('actor-count').textContent = `Showing ${list.length} of ${actorEntries.length} actor portraits (cropped/resized for display)`;
+    document.getElementById('actor-grid').innerHTML = list.map(([name, info]) => {
+      const licUrl = LICENSE_URLS[info.license];
+      const licHtml = licUrl
+        ? `<a href="${licUrl}" target="_blank" rel="noopener noreferrer">${esc(info.license)}</a>`
+        : esc(info.license);
+      return `<article class="actor-card">
+        <img src="./${esc(info.path)}" alt="${esc(name)}" loading="lazy">
+        <div class="actor-info">
+          <b>${esc(name)}</b>
+          <small title="${esc(info.credit)}">${licHtml} &middot; ${esc(info.credit)}</small>
+          <a href="${esc(info.file_page)}" target="_blank" rel="noopener noreferrer" title="${esc(info.file_name || name)}">Wikimedia Commons &#8599;</a>
+        </div>
+      </article>`;
+    }).join('') || '<p style="color:var(--muted)">No actor portraits match that search.</p>';
+  }
+  actorQ.addEventListener('input', renderActors);
+
+  // 4. In-Character & Costume Reference Stills Directory
+  const charEntries = Object.entries(MS.characters || {}).sort((a, b) => (a[1].name || a[0]).localeCompare(b[1].name || b[0]));
+  const charQ = document.getElementById('char-q');
+  function renderChars() {
+    const q = charQ.value.trim().toLowerCase();
+    const list = charEntries.filter(([cid, info]) => !q || `${cid} ${info.name || ''} ${info.credit || ''} ${info.license || ''} ${info.file_name || ''}`.toLowerCase().includes(q));
+    document.getElementById('char-count').textContent = `Showing ${list.length} of ${charEntries.length} in-character reference stills`;
+    document.getElementById('char-grid').innerHTML = list.map(([cid, info]) => {
+      const licUrl = LICENSE_URLS[info.license];
+      const licHtml = licUrl
+        ? `<a href="${licUrl}" target="_blank" rel="noopener noreferrer">${esc(info.license)}</a>`
+        : esc(info.license || 'Editorial reference');
+      return `<article class="actor-card is-char">
+        <img src="./${esc(info.path)}" alt="${esc(info.name || cid)}" loading="lazy">
+        <div class="actor-info">
+          <b>${esc(info.name || cid)}</b>
+          <small title="${esc(info.credit || '')}">${licHtml}${info.credit ? ` &middot; ${esc(info.credit)}` : ''}</small>
+          <a href="${esc(info.file_page)}" target="_blank" rel="noopener noreferrer" title="${esc(info.file_name || cid)}">Source File &#8599;</a>${info.wiki_page ? ` &middot; <a href="${esc(info.wiki_page)}" target="_blank" rel="noopener noreferrer">Article &#8599;</a>` : ''}
+        </div>
+      </article>`;
+    }).join('') || '<p style="color:var(--muted)">No character stills match that search.</p>';
+  }
+  charQ.addEventListener('input', renderChars);
+
+  renderChips(); renderSources(); renderMatrix(); renderActors(); renderChars();
+})();
+</script>
+</body>
+</html>

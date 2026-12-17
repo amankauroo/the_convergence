@@ -1,0 +1,19 @@
+{
+  "name": "the-convergence",
+  "version": "1.0.0",
+  "author": "Aman Kauroo <https://amankauroo.com>",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "media": "python3 scripts/fetch-media.py",
+    "data": "python3 scripts/make-data.py",
+    "build": "esbuild src/app.js --bundle --minify --format=iife --outfile=app.js",
+    "serve": "node scripts/dev-server.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/rajdhani": "^5.1.1",
+    "esbuild": "0.25.0",
+    "three": "0.160.0"
+  },
+  "description": "The Convergence: interactive 3D multiverse tree & Gemini-powered VisionQuest AI archive preparing viewers for Avengers: Doomsday across 97 Marvel films & Disney+ series, 20 timelines, 98 official posters, and 312 actor portraits."
+}
