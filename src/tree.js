@@ -969,7 +969,7 @@ export function initTree(ctx) {
     if (!keep) { anchor = null; co.classList.remove('is-conv'); if (selRing) selRing.visible = false; }
     focused = false;
     const portrait = camera.aspect < 0.85;
-    go(V(0, H * 0.48, 0), V(0.28, 0.11, 1), Math.max(fit(portrait ? 44 : 60, H + 15), 34) * 1.04, instant);
+    go(V(0, H * (portrait ? 0.47 : 0.48), 0), V(0.28, 0.11, 1), Math.max(fit(portrait ? 55 : 60, H + 15), 34) * 1.04, instant);
   };
 
   controls.addEventListener('start', () => { tw = null; moved = true; });

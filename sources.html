@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#051c17">
 <meta name="description" content="Master bibliography, official key art sources, Wikimedia Commons actor portrait credits, and 97-title verification ledger for The Convergence: Road to Avengers: Doomsday.">
+<meta property="og:site_name" content="The Convergence">
+<meta property="og:title" content="Sources, Key Art &amp; Actor Credits — The Convergence">
+<meta property="og:description" content="Master bibliography, 98 official key art citations, 339 Wikimedia Commons actor portraits, and 174 character stills for The Convergence.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://the-convergence-doomsday.vercel.app/sources.html">
+<meta property="og:image" content="https://the-convergence-doomsday.vercel.app/assets/og-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://the-convergence-doomsday.vercel.app/assets/og-preview.png">
 <link rel="icon" type="image/svg+xml" href="./assets/convergence-logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
 <title>Sources, Key Art &amp; Actor Credits — The Convergence Archive</title>
 <style>
 @font-face{font-family:Rajdhani;font-weight:500;src:url(./assets/fonts/rajdhani-500.woff2) format("woff2");font-display:swap}
@@ -19,8 +32,9 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+html{max-width:100%;overflow-x:clip}
 body{
-  margin:0;min-height:100dvh;
+  margin:0;min-height:100dvh;max-width:100%;overflow-x:clip;
   background:
     radial-gradient(circle at 20% 0%,rgb(126 255 197/.12),transparent 45%),
     radial-gradient(circle at 82% 10%,rgb(240 194 91/.11),transparent 40%),
@@ -126,7 +140,12 @@ tr:hover td{background:rgb(126 255 197/.04)}
 footer{margin-top:2.5rem;padding:1.25rem;border-top:1px solid rgb(240 194 91/.35);text-align:center;color:var(--muted);font-size:.84rem}
 @media (max-width:640px){
   header{padding:.65rem .85rem}
+  .brand{min-width:0;max-width:100%}
+  .brand-txt{min-width:0;overflow:hidden;text-overflow:ellipsis}
   .back-link{width:100%;justify-content:center}
+  .controls input[type=search],.controls select{width:100%;max-width:100%;min-width:0;flex:1 1 100%;font-size:16px}
+  .table-wrap{-webkit-overflow-scrolling:touch;max-width:100%}
+  th,td{padding:.5rem .55rem;font-size:.8rem}
   th:nth-child(4),td:nth-child(4){display:none}
 }
 </style>

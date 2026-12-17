@@ -10,7 +10,7 @@
       <stop offset="55%" stop-color="#2ea87e"/>
       <stop offset="100%" stop-color="#f0c25b"/>
     </linearGradient>
-    <linearGradient id="trunk" x1="0%" y1="100%" x2="0%" y2="0%">
+    <linearGradient id="trunk" gradientUnits="userSpaceOnUse" x1="32" y1="52" x2="32" y2="16">
       <stop offset="0%" stop-color="#2dd4bf"/>
       <stop offset="52%" stop-color="#7effc5"/>
       <stop offset="100%" stop-color="#b8ff6e"/>
