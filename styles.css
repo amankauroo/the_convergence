@@ -486,34 +486,40 @@ body.mobile-detail-open #detail{display:flex}
 .char-av.hero-crop{object-position:50% 10%}
 .char-av.gold{border-color:var(--gold);box-shadow:0 0 12px rgb(240 194 91/.35)}
 
-@keyframes charCoinFlip{
-  0%,39%{transform:rotateY(0deg)}
-  49%,89%{transform:rotateY(180deg)}
-  99%,100%{transform:rotateY(360deg)}
+/* Zero-Jitter 2D GPU Coin Flip for Character Dossiers (In-Character <-> Actor)
+   Pure scaleX + opacity + visibility — immune to iOS Safari / Android WebKit 3D Z-fighting! */
+@keyframes charCoinHero{
+  0%,39%{transform:scaleX(1);opacity:1;visibility:visible}
+  44.5%{transform:scaleX(.02);opacity:0;visibility:hidden}
+  94.5%{transform:scaleX(.02);opacity:0;visibility:hidden}
+  100%{transform:scaleX(1);opacity:1;visibility:visible}
+}
+@keyframes charCoinActor{
+  0%,45%{transform:scaleX(.02);opacity:0;visibility:hidden}
+  50.5%,89%{transform:scaleX(1);opacity:1;visibility:visible}
+  94.5%,100%{transform:scaleX(.02);opacity:0;visibility:hidden}
 }
 .char-coin{
   position:relative;flex:none;width:3.85rem;height:3.85rem;min-height:0;padding:0;
   border-radius:50%;border:2px solid var(--line2);background:#07241e;
-  perspective:420px;cursor:pointer;overflow:visible;
+  cursor:pointer;overflow:visible;
   transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
 }
 .char-coin:hover{transform:scale(1.06);border-color:var(--cyan);box-shadow:0 0 14px rgb(79 224 198/.35)}
 .char-coin.gold{border-color:var(--gold);box-shadow:0 0 12px rgb(240 194 91/.35)}
 .char-coin.gold:hover{box-shadow:0 0 18px rgb(240 194 91/.55)}
 .char-coin-inner{
-  position:relative;display:block;width:100%;height:100%;border-radius:50%;
-  transform-style:preserve-3d;
-  transition:transform .72s cubic-bezier(.45,.05,.55,.95);
+  position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;
 }
 .char-coin-face{
   position:absolute;inset:0;width:100%;height:100%;border-radius:50%;
   object-fit:cover;display:block;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transition:opacity .26s ease,transform .26s ease;
 }
-.char-coin-hero{object-position:50% 10%;background:#061614;transform:translateZ(1px)}
-.char-coin-actor{transform:rotateY(180deg) translateZ(1px);object-position:50% 20%;background:#07241e}
+.char-coin-hero{object-position:50% 10%;background:#061614;opacity:1;z-index:2}
+.char-coin-actor{object-position:50% 20%;background:#07241e;opacity:0;z-index:1}
 .char-coin-cue{
-  position:absolute;right:-3px;bottom:-3px;z-index:2;
+  position:absolute;right:-3px;bottom:-3px;z-index:4;
   width:1.15rem;height:1.15rem;border-radius:50%;display:grid;place-items:center;
   font:700 .62rem/1 var(--hd);color:var(--cyan);
   background:#041a16;border:1px solid var(--line2);
@@ -523,16 +529,23 @@ body.mobile-detail-open #detail{display:flex}
 .char-coin.gold .char-coin-cue{color:var(--gold);border-color:rgb(240 194 91/.55)}
 .char-coin:hover .char-coin-cue{transform:scale(1.12);border-color:var(--cyan)}
 
-#kb-body[data-char-view="flip"] .char-coin.in-view:not(.is-pinned) .char-coin-inner{
-  animation:charCoinFlip 7.6s cubic-bezier(.45,.05,.55,.95) var(--flip-delay,0s) infinite;
+#kb-body[data-char-view="flip"] .char-coin.in-view:not(.is-pinned) .char-coin-hero{
+  animation:charCoinHero 7.6s ease-in-out var(--flip-delay,0s) infinite;
 }
-#kb-body[data-char-view="flip"] .char-coin:hover .char-coin-inner{animation-play-state:paused}
-#kb-body[data-char-view="hero"] .char-coin:not(.is-pinned) .char-coin-inner{animation:none;transform:rotateY(0deg)}
-#kb-body[data-char-view="actor"] .char-coin:not(.is-pinned) .char-coin-inner{animation:none;transform:rotateY(180deg)}
-.char-coin.is-pinned .char-coin-inner{animation:none;transform:rotateY(0deg)}
-.char-coin.is-pinned.show-actor .char-coin-inner{transform:rotateY(180deg)}
+#kb-body[data-char-view="flip"] .char-coin.in-view:not(.is-pinned) .char-coin-actor{
+  animation:charCoinActor 7.6s ease-in-out var(--flip-delay,0s) infinite;
+}
+#kb-body[data-char-view="flip"] .char-coin:hover .char-coin-face{animation-play-state:paused}
+#kb-body[data-char-view="hero"] .char-coin:not(.is-pinned) .char-coin-hero,
+.char-coin.is-pinned:not(.show-actor) .char-coin-hero{animation:none;opacity:1;visibility:visible;transform:scaleX(1);z-index:2}
+#kb-body[data-char-view="hero"] .char-coin:not(.is-pinned) .char-coin-actor,
+.char-coin.is-pinned:not(.show-actor) .char-coin-actor{animation:none;opacity:0;visibility:hidden;transform:scaleX(1);z-index:1}
+#kb-body[data-char-view="actor"] .char-coin:not(.is-pinned) .char-coin-hero,
+.char-coin.is-pinned.show-actor .char-coin-hero{animation:none;opacity:0;visibility:hidden;transform:scaleX(1);z-index:1}
+#kb-body[data-char-view="actor"] .char-coin:not(.is-pinned) .char-coin-actor,
+.char-coin.is-pinned.show-actor .char-coin-actor{animation:none;opacity:1;visibility:visible;transform:scaleX(1);z-index:2}
 @media (prefers-reduced-motion:reduce){
-  #kb-body[data-char-view="flip"] .char-coin:not(.is-pinned) .char-coin-inner{animation:none}
+  #kb-body[data-char-view="flip"] .char-coin:not(.is-pinned) .char-coin-face{animation:none}
 }
 
 .char-ctrl-top{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;width:100%}
@@ -1019,39 +1032,36 @@ footer{
 #ai-fab.is-live .ai-fab-dot{background:#3ae68c;box-shadow:0 0 10px #3ae68c}
 
 /* Zero-Jitter GPU Coin Flip for Ultron (James Spader Human Avatar <-> Synthetic Robot Ultron)
-   Uses pure 2D GPU scaleX + opacity cross-switch so iOS Safari / Android WebKit NEVER Z-fight! */
+   Uses pure 2D GPU scaleX + opacity + visibility so iOS Safari / Android WebKit NEVER Z-fight! */
 @keyframes ultronFlipFront{
-  0%,38%{transform:scaleX(1);opacity:1}
-  44%{transform:scaleX(.03);opacity:1}
-  44.5%,93.5%{transform:scaleX(.03);opacity:0}
-  94%{transform:scaleX(.03);opacity:1}
-  100%{transform:scaleX(1);opacity:1}
+  0%,39%{transform:scaleX(1);opacity:1;visibility:visible}
+  44.5%{transform:scaleX(.02);opacity:0;visibility:hidden}
+  94.5%{transform:scaleX(.02);opacity:0;visibility:hidden}
+  100%{transform:scaleX(1);opacity:1;visibility:visible}
 }
 @keyframes ultronFlipBack{
-  0%,44%{transform:scaleX(.03);opacity:0}
-  44.5%{transform:scaleX(.03);opacity:1}
-  50%,88%{transform:scaleX(1);opacity:1}
-  93.5%{transform:scaleX(.03);opacity:1}
-  94%,100%{transform:scaleX(.03);opacity:0}
+  0%,45%{transform:scaleX(.02);opacity:0;visibility:hidden}
+  50.5%,89%{transform:scaleX(1);opacity:1;visibility:visible}
+  94.5%,100%{transform:scaleX(.02);opacity:0;visibility:hidden}
 }
 .ai-flip{
-  position:relative;display:block;width:100%;height:100%;border-radius:50%;
+  position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;
 }
 .ai-flip-front,.ai-flip-back{
   position:absolute;inset:0;width:100%;height:100%;border-radius:50%;
   object-fit:cover;object-position:50% 20%;display:block;
-  will-change:transform,opacity;
 }
-.ai-flip-back{object-position:center center;background:#14060a;opacity:0;pointer-events:none}
+.ai-flip-front{z-index:2;opacity:1;visibility:visible}
+.ai-flip-back{z-index:1;object-position:center center;background:#14060a;opacity:0;visibility:hidden;pointer-events:none}
 .ai-flip.is-flip .ai-flip-front,
 #ai-pane[data-ai="ultron"] .ai-orb .ai-flip-front,
 #ai-fab[data-ai="ultron"] .ai-fab-av .ai-flip-front{
-  animation:ultronFlipFront 6s cubic-bezier(.45,.05,.55,.95) infinite;
+  animation:ultronFlipFront 6.5s ease-in-out infinite;
 }
 .ai-flip.is-flip .ai-flip-back,
 #ai-pane[data-ai="ultron"] .ai-orb .ai-flip-back,
 #ai-fab[data-ai="ultron"] .ai-fab-av .ai-flip-back{
-  animation:ultronFlipBack 6s cubic-bezier(.45,.05,.55,.95) infinite;
+  animation:ultronFlipBack 6.5s ease-in-out infinite;
 }
 .ai-theme-av{
   position:relative;display:inline-block;width:22px;height:22px;border-radius:50%;
@@ -1628,7 +1638,7 @@ footer{
   }
   .tier-box{padding:.72rem}
   .tier-items{grid-template-columns:minmax(0,1fr);gap:.45rem}
-  .kb-card{padding:.78rem;content-visibility:auto;contain-intrinsic-size:auto 340px}
+  .kb-card{padding:.78rem;contain:layout style}
   /* Mobile GPU performance: avoid expensive multi-layer backdrop-filter readbacks over WebGL */
   body>header,#side nav,#stage-hud,#branch-view,#mobile-overview-pill,.dhead{
     backdrop-filter:none;-webkit-backdrop-filter:none;

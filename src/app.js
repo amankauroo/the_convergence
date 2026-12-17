@@ -728,7 +728,7 @@ function observeCharCoins() {
   }
   charCoinObserver = new IntersectionObserver(entries => {
     for (const en of entries) en.target.classList.toggle('in-view', en.isIntersecting);
-  }, { root: $('#kb-pane'), rootMargin: '120px 0px' });
+  }, { root: $('#kb-pane'), rootMargin: '250px 0px' });
   coins.forEach(c => charCoinObserver.observe(c));
 }
 
@@ -1589,7 +1589,7 @@ tx.addEventListener('keydown', e => {
 
 /* Cycle hidden actor face on multi-actor portrait coins (e.g. Rhodey: Don Cheadle <-> Terrence Howard) */
 $('#kb-body')?.addEventListener('animationiteration', e => {
-  if (e.animationName !== 'charCoinFlip') return;
+  if (e.animationName !== 'charCoinActor') return;
   const coin = e.target?.closest?.('.char-coin[data-actor-gallery]');
   if (!coin || coin.classList.contains('is-pinned')) return;
   try {
