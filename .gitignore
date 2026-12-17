@@ -21,6 +21,7 @@ DESIGN.md
 github.md
 netlify.toml
 data/films.csv
+promo/
 
 # OS & Editor Clutter
 .DS_Store

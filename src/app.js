@@ -80,12 +80,12 @@ function fallbackPosterSvg(title, year) {
 }
 function posterImgTag(id, title, year, cls = '', loading = 'lazy') {
   const src = posterUrl(id), fb = fallbackPosterSvg(title, year);
-  return `<img class="${cls}" src="${src || fb}" data-fb="${fb}" alt="${esc(title)} key art" loading="${loading}" onerror="this.onerror=null;this.src=this.dataset.fb">`;
+  return `<img class="${cls}" src="${src || fb}" data-fb="${fb}" alt="${esc(title)} key art" loading="${loading}" decoding="async" onerror="this.onerror=null;this.src=this.dataset.fb">`;
 }
 function actorAvatarHtml(actorName, charName, photoOverride = '') {
   const photo = photoOverride ? `./${photoOverride}` : actorPhotoUrl(actorName);
   if (photo) {
-    return `<span class="av"><img src="${esc(photo)}" alt="${esc(actorName || charName)}" loading="lazy" onerror="this.remove()"></span>`;
+    return `<span class="av"><img src="${esc(photo)}" alt="${esc(actorName || charName)}" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
   }
   return `<span class="av" aria-hidden="true">${initials(charName || actorName)}</span>`;
 }
@@ -716,10 +716,32 @@ function renderTimeline() {
 
 /* ---------- 4-Tab Knowledge Base (with Official Key Art, In-Character Stills & Real Actor Portraits!) ---------- */
 let kbTab = 'doomsday', kbQuery = '', kbFaction = 'All', kbCharView = 'flip';
+let kbSearchTimer = 0, charCoinObserver = null;
+
+function observeCharCoins() {
+  if (charCoinObserver) { charCoinObserver.disconnect(); charCoinObserver = null; }
+  const coins = $$('#kb-body .char-coin');
+  if (!coins.length) return;
+  if (typeof IntersectionObserver === 'undefined') {
+    coins.forEach(c => c.classList.add('in-view'));
+    return;
+  }
+  charCoinObserver = new IntersectionObserver(entries => {
+    for (const en of entries) en.target.classList.toggle('in-view', en.isIntersecting);
+  }, { root: $('#kb-pane'), rootMargin: '120px 0px' });
+  coins.forEach(c => charCoinObserver.observe(c));
+}
 
 function renderKBControls() {
   const ctrl = $('#kb-controls');
   if (!ctrl || !KB) return;
+  const bindSearch = () => {
+    $('#kb-q')?.addEventListener('input', e => {
+      kbQuery = e.target.value;
+      clearTimeout(kbSearchTimer);
+      kbSearchTimer = setTimeout(() => renderKBBody(), 80);
+    });
+  };
   if (kbTab === 'characters') {
     const factions = ['All', 'Doomsday Cast', ...new Set(KB.characters.map(c => c.faction).filter(Boolean))];
     ctrl.innerHTML = `<div class="char-ctrl-top">
@@ -731,10 +753,10 @@ function renderKBControls() {
         </div>
       </div>
       <div class="chip-row">${factions.map(fn => `<button type="button" class="fchip${fn === 'Doomsday Cast' ? ' fchip-gold' : ''}" data-kb-faction="${esc(fn)}" aria-pressed="${kbFaction === fn}">${esc(fn)}</button>`).join('')}</div>`;
-    $('#kb-q')?.addEventListener('input', e => { kbQuery = e.target.value; renderKBBody(); });
+    bindSearch();
   } else if (kbTab === 'relics') {
     ctrl.innerHTML = `<input class="kb-search" type="search" id="kb-q" value="${esc(kbQuery)}" placeholder="Filter 30 glossary terms, 18 cosmic locations, 16 relics, 20 arcs, 14 cosmic eras...">`;
-    $('#kb-q')?.addEventListener('input', e => { kbQuery = e.target.value; renderKBBody(); });
+    bindSearch();
   } else {
     ctrl.innerHTML = '';
   }
@@ -904,8 +926,8 @@ function renderKBBody() {
           const delay = -((idx % 9) * 0.85);
           avHtml = `<button type="button" class="char-coin${gold}" data-char-flip${multiAttr} title="Click to cycle: ${esc(c.name)} (in-character) &harr; ${esc(tipActors)}" aria-label="Flip portrait between ${esc(c.name)} and ${esc(tipActors)}">
             <span class="char-coin-inner" style="--flip-delay:${delay.toFixed(2)}s">
-              <img class="char-coin-face char-coin-hero" src="${esc(heroPhoto)}" alt="${esc(c.name)} in character" loading="lazy">
-              <img class="char-coin-face char-coin-actor" src="${esc(actorPhoto)}" alt="${esc(actorGallery[0]?.name || c.actors?.[0]?.actor || c.name)}" loading="lazy">
+              <img class="char-coin-face char-coin-hero" src="${esc(heroPhoto)}" alt="${esc(c.name)} in character" loading="lazy" decoding="async">
+              <img class="char-coin-face char-coin-actor" src="${esc(actorPhoto)}" alt="${esc(actorGallery[0]?.name || c.actors?.[0]?.actor || c.name)}" loading="lazy" decoding="async">
             </span>
             <span class="char-coin-cue" aria-hidden="true">${actorGallery.length > 1 ? `${actorGallery.length + 1}` : '&#8644;'}</span>
           </button>`;
@@ -999,6 +1021,7 @@ function renderKBBody() {
         <div class="kb-grid">${stones.map(s => `<article class="kb-card"><h3>${esc(s.stone)}</h3><h4>Films</h4><ul>${s.films.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p style="font-size:.86rem">${esc(s.note)}</p></article>`).join('')}</div>` : ''}
       ${!gloss.length && !locs.length && !eras.length && !relics.length && !stones.length && !threads.length ? '<p class="note">No glossary terms, locations, eras, relics, stones, or story threads match that filter.</p>' : ''}`;
   }
+  observeCharCoins();
   scheduleKBMasonry();
 }
 

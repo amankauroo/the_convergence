@@ -10,6 +10,7 @@ github.md
 netlify.toml
 data/SOURCES.md
 data/films.csv
+promo
 __pycache__
 **/__pycache__
 *.pyc

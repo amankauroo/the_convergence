@@ -91,7 +91,8 @@ export function initTree(ctx) {
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const targetDpr = () => Math.min(devicePixelRatio || 1, window.innerWidth < 900 ? 1.5 : 2);
+  renderer.setPixelRatio(targetDpr());
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
@@ -118,9 +119,10 @@ export function initTree(ctx) {
   const WHITE = new THREE.Color(1, 1, 1);
 
   const uTime = { value: 0 }, uCut = { value: 1e6 }, uFut = { value: yOf(DOOM_X) + 0.6 };
-  let root, S, hits, rings, convItems, crown, selRing, cursor, labels = [], api;
+  let root, S, sList = [], hits, rings, convItems, crown, selRing, cursor, labels = [], api;
   let tw = null, moved = false, focused = false, anchor = null, camLeft = V(-1, 0, 0), spores;
-  let hoveredCid = null, lastFrameMs = 0;
+  let hoveredCid = null, lastFrameMs = 0, stageW = 0, stageH = 0, coBox = null;
+  const noticeEl = $('#welcome-notice');
   const cv = V();
 
   /* ---------- shared textures & geometries ---------- */
@@ -305,7 +307,8 @@ export function initTree(ctx) {
 
   const tmpV = V();
   function placeLabels() {
-    const w = stage.clientWidth, h = stage.clientHeight, cand = [];
+    const w = stageW || stage.clientWidth, h = stageH || stage.clientHeight, cand = [];
+    if (!w || !h) return;
     const dockReserve = stage.classList.contains('has-dock') ? (w < 640 ? 156 : 186) : 42;
     for (const l of labels) {
       if (!l.w) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; }
@@ -319,20 +322,20 @@ export function initTree(ctx) {
     const prioOf = l => (typeof l.prio === 'function' ? l.prio() : l.prio);
     cand.sort((a, b) => prioOf(b) - prioOf(a));
     const taken = blocked ? [blocked] : [];
-    // Reserve callout bounding box so NO 3D label ever collides with or sits behind the active film callout!
-    if (!co.hidden) {
-      const cr = co.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-      if (cr.width > 0 && cr.height > 0) {
-        taken.push([cr.left - sr.left - 8, cr.top - sr.top - 8, cr.right - sr.left + 8, cr.bottom - sr.top + 8]);
-      }
-    }
+    // Use mathematically projected callout box (zero getBoundingClientRect reflows per frame!)
+    if (!co.hidden && coBox) taken.push(coBox);
     for (const l of cand) {
       const x0 = l.x - 5, y0 = l.y - 3, x1 = l.x + l.w + 5, y1 = l.y + l.h + 3;
       const inside = x0 > 4 && y0 > 44 && x1 < w - 4 && y1 < h - dockReserve;
       const clash = taken.some(t => x0 < t[2] && x1 > t[0] && y0 < t[3] && y1 > t[1]);
       l.show = inside && !clash;
-      if (l.show) taken.push([x0, y0, x1, y1]);
-      l.el.style.transform = `translate3d(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px,0)`;
+      if (l.show) {
+        taken.push([x0, y0, x1, y1]);
+        if (Math.abs((l.lx ?? -9999) - l.x) >= 0.25 || Math.abs((l.ly ?? -9999) - l.y) >= 0.25) {
+          l.lx = l.x; l.ly = l.y;
+          l.el.style.transform = `translate3d(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px,0)`;
+        }
+      }
     }
     for (const l of labels) {
       const on = !!(l.rect && l.show);
@@ -438,7 +441,7 @@ export function initTree(ctx) {
 
     /* Drifting spores */
     {
-      const n = 160, pos = [], seed = [];
+      const n = window.innerWidth < 900 ? 90 : 160, pos = [], seed = [];
       for (let i = 0; i < n; i++) {
         const r = 3 + Math.random() * 28, a = Math.random() * Math.PI * 2;
         pos.push(Math.cos(a) * r, Math.random() * (H + 8), Math.sin(a) * r);
@@ -949,6 +952,7 @@ export function initTree(ctx) {
       active: () => cursor.visible
     });
 
+    sList = Object.values(S);
     measure();
   }
 
@@ -977,6 +981,12 @@ export function initTree(ctx) {
   const resize = () => {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
+    stageW = w; stageH = h;
+    const dpr = targetDpr();
+    if (renderer.getPixelRatio() !== dpr) {
+      renderer.setPixelRatio(dpr);
+      if (spores?.material?.uniforms?.uPx) spores.material.uniforms.uPx.value = dpr;
+    }
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -1040,12 +1050,11 @@ export function initTree(ctx) {
     else select(d.uid, d.fid || null);
   });
 
-  canvas.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || e.buttons) {
-      if (hoveredCid) { hoveredCid = null; convItems.forEach(styleConvItem); }
-      tip.hidden = true;
-      return;
-    }
+  let hoverRaf = 0, hoverEvt = null;
+  function runHover() {
+    hoverRaf = 0;
+    const e = hoverEvt;
+    if (!e) return;
     const d = pick(e);
     const nextHover = d?.cid || null;
     if (nextHover !== hoveredCid) {
@@ -1074,8 +1083,20 @@ export function initTree(ctx) {
     tip.style.left = x + 'px';
     tip.style.top = y + 'px';
     tip.hidden = false;
-  });
+  }
+
+  canvas.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || e.buttons) {
+      hoverEvt = null;
+      if (hoveredCid) { hoveredCid = null; convItems.forEach(styleConvItem); }
+      tip.hidden = true;
+      return;
+    }
+    hoverEvt = e;
+    if (!hoverRaf) hoverRaf = requestAnimationFrame(runHover);
+  }, { passive: true });
   canvas.addEventListener('pointerleave', () => {
+    hoverEvt = null;
     if (hoveredCid) { hoveredCid = null; convItems.forEach(styleConvItem); }
     tip.hidden = true;
   });
@@ -1105,17 +1126,29 @@ export function initTree(ctx) {
     });
   }
 
-  /* ---------- render loop ---------- */
+  /* ---------- render loop (auto-pauses when hidden or covered!) ---------- */
+  document.addEventListener('visibilitychange', () => { if (document.hidden) lastFrameMs = 0; });
+
   renderer.setAnimationLoop(t => {
-    if (document.body.dataset.view !== '3d') return;
+    if (
+      document.hidden ||
+      document.body.dataset.view !== '3d' ||
+      document.body.classList.contains('mobile-detail-open') ||
+      stage.classList.contains('branch-expanded') ||
+      (noticeEl && !noticeEl.hidden)
+    ) {
+      lastFrameMs = 0;
+      return;
+    }
     const dt = lastFrameMs ? Math.min(0.05, (t - lastFrameMs) / 1000) : 0.016;
     lastFrameMs = t;
     const isReduced = reduced();
     uTime.value = isReduced ? 0 : t / 1000;
 
     // Animate fold-down / unfold transitions smoothly on every branch
-    Object.values(S).forEach(o => {
-      if (o.isTrunk) return;
+    for (let i = 0; i < sList.length; i++) {
+      const o = sList[i];
+      if (o.isTrunk) continue;
       if (o.fold !== o.foldTarget) {
         if (isReduced) o.fold = o.foldTarget;
         else {
@@ -1124,7 +1157,7 @@ export function initTree(ctx) {
         }
         applyFoldVisuals(o);
       }
-    });
+    }
 
     if (tw) {
       const k = Math.min(1, (performance.now() - tw.t0) / 840);
@@ -1136,18 +1169,22 @@ export function initTree(ctx) {
 
     controls.autoRotate = !isReduced && !moved && !state.uid && !state.cid && !tw;
     if (!isReduced) {
-      rings.forEach((r, i) => r.scale.setScalar(1 + 0.11 * Math.sin(t / 460 + i)));
-      convItems.forEach(ci => {
-        if (!ci.group.visible) return;
+      for (let i = 0; i < rings.length; i++) rings[i].scale.setScalar(1 + 0.11 * Math.sin(t / 460 + i));
+      for (let i = 0; i < convItems.length; i++) {
+        const ci = convItems[i];
+        if (!ci.group.visible) continue;
         ci.thread.orb.rotation.y = t * 0.0018;
         ci.thread.orb.rotation.x = Math.sin(t * 0.001) * 0.35;
-      });
-      Object.values(S).forEach(s => {
-        if (!s.group.visible) return;
-        s.nodes.forEach(n => {
+      }
+      for (let i = 0; i < sList.length; i++) {
+        const s = sList[i];
+        if (!s.group.visible) continue;
+        const nodes = s.nodes;
+        for (let j = 0; j < nodes.length; j++) {
+          const n = nodes[j];
           if (n.isSeries && n.m.visible) n.m.rotation.y = t * 0.0012;
-        });
-      });
+        }
+      }
     }
 
     controls.update();
@@ -1160,16 +1197,29 @@ export function initTree(ctx) {
     const e = camera.matrixWorld.elements;
     camLeft.set(-e[0], 0, -e[2]).normalize();
 
-    if (anchor && !stage.classList.contains('branch-expanded')) {
+    const w = stageW || stage.clientWidth, h = stageH || stage.clientHeight;
+    if (anchor && window.innerWidth >= 900 && !stage.classList.contains('branch-expanded')) {
       cv.copy(anchor).project(camera);
-      const px = (cv.x * 0.5 + 0.5) * stage.clientWidth;
-      const py = (-cv.y * 0.5 + 0.5) * stage.clientHeight;
+      const px = (cv.x * 0.5 + 0.5) * w;
+      const py = (-cv.y * 0.5 + 0.5) * h;
       const bottomGuard = stage.classList.contains('has-dock') ? 175 : 44;
-      co.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`;
-      co.classList.toggle('l', px > stage.clientWidth * 0.55);
-      co.hidden = cv.z > 1 || py < 58 || py > stage.clientHeight - bottomGuard;
+      const isLeft = px > w * 0.55;
+      const hideCo = cv.z > 1 || py < 58 || py > h - bottomGuard;
+      co.hidden = hideCo;
+      if (!hideCo) {
+        co.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0)`;
+        co.classList.toggle('l', isLeft);
+        const isConv = co.classList.contains('is-conv');
+        const cw = isConv ? 248 : 210, ch = isConv ? 104 : 84;
+        const bx = isLeft ? (px - cw - 12) : (px + 10);
+        const by = py - ch - 4;
+        coBox = [bx - 6, by - 6, bx + cw + 6, by + ch + 6];
+      } else {
+        coBox = null;
+      }
     } else {
       co.hidden = true;
+      coBox = null;
     }
     placeLabels();
   });
